@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Bookings — BusGo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body style="background:var(--color-bg-soft)">
+
+<header class="navbar-bg">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="{% url 'index' %}" class="brand"><span class="brand-mark"><i class="bi bi-bus-front-fill"></i></span> BusGo</a>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="listing.html">Bus Tickets</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+      <div class="nav-actions">
+      <a href="{% url 'profile' %}" class="btn btn-primary">
+    <i class="bi bi-person-circle"></i> My Account
+</a>  
+        <button class="nav-toggle d-lg-none" data-nav-toggle><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Profile sidebar -->
+      <aside class="col-lg-3">
+        <div class="profile-card">
+          <div class="avatar"> {{ user.username|slice:":2"|upper }}</div>
+           <div style="font-weight:700;font-size:1.0625rem">{{ user.username }}</div>
+            <div class="text-muted-2" style="font-size:0.8125rem">{{ user.email }}</div>
+          <button class="btn btn-outline-primary w-100 mt-3" style="font-size:0.8125rem">Edit Profile</button>
+
+          <ul class="profile-nav">
+            <li><a href="#" class="active"><i class="bi bi-ticket-perforated"></i> My Bookings</a></li>
+            <li><a href="#"><i class="bi bi-person"></i> Profile Details</a></li>
+            <li><a href="#"><i class="bi bi-wallet2"></i> Wallet & Refunds</a></li>
+            <li><a href="#"><i class="bi bi-tag"></i> Offers</a></li>
+            <li><a href="#"><i class="bi bi-headset"></i> Support</a></li>
+            <li><form action="{% url 'logout' %}" method="POST">{% csrf_token %}
+            <button type="submit" style="border:none;background:none;"><i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Bookings list -->
+      <main class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h1 style="font-size:1.5rem;margin:0">My Bookings</h1>
+          <div class="sort-tabs" data-sort-tabs>
+            <button class="sort-tab is-active">Upcoming</button>
+            <button class="sort-tab">Completed</button>
+            <button class="sort-tab">Cancelled</button>
+          </div>
+        </div>
+
+        <article class="booking-card">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge-status badge-confirmed"><i class="bi bi-check-circle-fill"></i> Confirmed</span>
+                <span class="text-muted-2" style="font-size:0.8125rem">Booking ID: BG24X8Z21</span>
+              </div>
+              <div style="font-weight:700;font-size:1.125rem">Bengaluru → Hyderabad</div>
+              <div class="text-muted-2" style="font-size:0.875rem">VRL Travels · Volvo A/C Sleeper</div>
+            </div>
+            <div class="text-end">
+              <div style="font-weight:700">06 May 2026</div>
+              <div class="text-muted-2" style="font-size:0.8125rem">22:30 · Madiwala</div>
+            </div>
+          </div>
+          <div class="divider-dashed"></div>
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div class="text-muted-2" style="font-size:0.875rem">2 Passengers · Seats L4, L5</div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-ghost" style="font-size:0.8125rem"><i class="bi bi-download"></i> Ticket</button>
+              <button class="btn btn-outline-primary" style="font-size:0.8125rem">View Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="booking-card">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge-status badge-completed"><i class="bi bi-check2-all"></i> Completed</span>
+                <span class="text-muted-2" style="font-size:0.8125rem">Booking ID: BG23Y91Q4</span>
+              </div>
+              <div style="font-weight:700;font-size:1.125rem">Mumbai → Pune</div>
+              <div class="text-muted-2" style="font-size:0.875rem">Orange Travels · A/C Seater</div>
+            </div>
+            <div class="text-end">
+              <div style="font-weight:700">22 Apr 2026</div>
+              <div class="text-muted-2" style="font-size:0.8125rem">07:00 · Dadar</div>
+            </div>
+          </div>
+          <div class="divider-dashed"></div>
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div class="text-muted-2" style="font-size:0.875rem">1 Passenger · Seat 12</div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-ghost" style="font-size:0.8125rem"><i class="bi bi-star"></i> Rate Trip</button>
+              <button class="btn btn-outline-primary" style="font-size:0.8125rem">Book Again</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="booking-card">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge-status badge-cancelled"><i class="bi bi-x-circle-fill"></i> Cancelled</span>
+                <span class="text-muted-2" style="font-size:0.8125rem">Booking ID: BG23P55K7</span>
+              </div>
+              <div style="font-weight:700;font-size:1.125rem">Delhi → Jaipur</div>
+              <div class="text-muted-2" style="font-size:0.875rem">RSRTC Volvo · A/C Seater</div>
+            </div>
+            <div class="text-end">
+              <div style="font-weight:700">15 Mar 2026</div>
+              <div class="text-muted-2" style="font-size:0.8125rem">Refund processed</div>
+            </div>
+          </div>
+          <div class="divider-dashed"></div>
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <div class="text-muted-2" style="font-size:0.875rem">2 Passengers · ₹ 850 refunded</div>
+            <button class="btn btn-outline-primary" style="font-size:0.8125rem">View Details</button>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

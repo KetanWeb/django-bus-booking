@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bengaluru to Hyderabad Buses — BusGo</title>
+<meta name="description" content="Compare 120+ buses from Bengaluru to Hyderabad. Filter by price, type, and timing. Book in seconds." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<header class="navbar-bg">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="{% url 'index' %}" class="brand"><span class="brand-mark"><i class="bi bi-bus-front-fill"></i></span> BusGo</a>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="listing.html">Bus Tickets</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="{% url 'login' %}"> class="btn btn-ghost d-none d-lg-inline-flex">Login</a>
+        <a href="{% url 'profile' %}" class="btn btn-primary"><i class="bi bi-person-circle"></i> My Account</a>
+        <button class="nav-toggle d-lg-none" data-nav-toggle><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Search summary bar ===== -->
+<section class="summary-bar">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <div class="summary-route">
+          <span>Bengaluru</span>
+          <i class="bi bi-arrow-left-right arrow"></i>
+          <span>Hyderabad</span>
+        </div>
+        <div class="summary-meta">Today, 06 May 2026 · 120 buses found</div>
+      </div>
+      <button class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Modify Search</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="row g-4">
+      <!-- ===== Filters Sidebar ===== -->
+      <aside class="col-lg-3">
+        <div class="filters">
+          <div class="filter-block">
+            <div class="filter-title">Price Range <button>Reset</button></div>
+            <input type="range" class="form-range" min="200" max="3000" value="1500" />
+            <div class="d-flex justify-content-between text-muted-2" style="font-size:0.8125rem">
+              <span>₹200</span><span>₹3000</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-title">Bus Type</div>
+            <div class="chip-row" data-chip-group="multi">
+              <span class="chip is-active">AC</span>
+              <span class="chip">Non AC</span>
+              <span class="chip">Sleeper</span>
+              <span class="chip">Seater</span>
+              <span class="chip">Volvo</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-title">Departure</div>
+            <div class="chip-row" data-chip-group="multi">
+              <span class="chip"><i class="bi bi-sunrise"></i> Before 6 AM</span>
+              <span class="chip is-active"><i class="bi bi-sun"></i> 6 AM – 12 PM</span>
+              <span class="chip">12 PM – 6 PM</span>
+              <span class="chip"><i class="bi bi-moon-stars"></i> After 6 PM</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-title">Operators</div>
+            <div class="chip-row" data-chip-group="multi">
+              <span class="chip">VRL Travels</span>
+              <span class="chip">SRS</span>
+              <span class="chip">Orange</span>
+              <span class="chip">KSRTC</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-title">Amenities</div>
+            <div class="chip-row" data-chip-group="multi">
+              <span class="chip"><i class="bi bi-wifi"></i> WiFi</span>
+              <span class="chip"><i class="bi bi-power"></i> Charger</span>
+              <span class="chip"><i class="bi bi-cup-hot"></i> Snacks</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== Bus Result List ===== -->
+      <main class="col-lg-9">
+        <div class="sort-bar">
+          <strong>120 buses · Bengaluru → Hyderabad</strong>
+          <div class="sort-tabs" data-sort-tabs>
+            <button class="sort-tab is-active">Departure</button>
+            <button class="sort-tab">Duration</button>
+            <button class="sort-tab">Price</button>
+            <button class="sort-tab">Rating</button>
+          </div>
+        </div>
+
+        <!-- Bus Card -->
+        <article class="bus-card">
+          <div class="bus-grid">
+            <div>
+              <div class="bus-operator">VRL Travels</div>
+              <div class="bus-type">Volvo A/C Sleeper (2+1)</div>
+              <span class="rating-pill"><i class="bi bi-star-fill"></i> 4.5 · 1.2K</span>
+            </div>
+            <div class="timing">
+              <div class="time-block">
+                <div class="time">22:30</div>
+                <div class="label">Bengaluru</div>
+              </div>
+              <div class="duration-line">8h 45m<br/><i class="bi bi-bus-front"></i></div>
+              <div class="time-block text-end">
+                <div class="time">07:15</div>
+                <div class="label">Hyderabad</div>
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹ 749</div>
+              <div class="seats-left">12 seats left</div>
+            </div>
+            <a href="seat-selection.html" class="btn btn-primary">View Seats</a>
+          </div>
+        </article>
+
+        <article class="bus-card">
+          <div class="bus-grid">
+            <div>
+              <div class="bus-operator">Orange Travels</div>
+              <div class="bus-type">Multi-Axle A/C Sleeper</div>
+              <span class="rating-pill"><i class="bi bi-star-fill"></i> 4.7 · 3.4K</span>
+            </div>
+            <div class="timing">
+              <div class="time-block">
+                <div class="time">21:00</div>
+                <div class="label">Bengaluru</div>
+              </div>
+              <div class="duration-line">9h 15m<br/><i class="bi bi-bus-front"></i></div>
+              <div class="time-block text-end">
+                <div class="time">06:15</div>
+                <div class="label">Hyderabad</div>
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹ 899</div>
+              <div class="seats-left">5 seats left</div>
+            </div>
+            <a href="seat-selection.html" class="btn btn-primary">View Seats</a>
+          </div>
+        </article>
+
+        <article class="bus-card">
+          <div class="bus-grid">
+            <div>
+              <div class="bus-operator">SRS Travels</div>
+              <div class="bus-type">A/C Seater / Sleeper (2+1)</div>
+              <span class="rating-pill"><i class="bi bi-star-fill"></i> 4.3 · 890</span>
+            </div>
+            <div class="timing">
+              <div class="time-block">
+                <div class="time">23:45</div>
+                <div class="label">Bengaluru</div>
+              </div>
+              <div class="duration-line">8h 30m<br/><i class="bi bi-bus-front"></i></div>
+              <div class="time-block text-end">
+                <div class="time">08:15</div>
+                <div class="label">Hyderabad</div>
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹ 649</div>
+              <div class="seats-left">21 seats left</div>
+            </div>
+            <a href="seat-selection.html" class="btn btn-primary">View Seats</a>
+          </div>
+        </article>
+
+        <article class="bus-card">
+          <div class="bus-grid">
+            <div>
+              <div class="bus-operator">KSRTC Airavat</div>
+              <div class="bus-type">Volvo Multi-Axle A/C Seater</div>
+              <span class="rating-pill"><i class="bi bi-star-fill"></i> 4.6 · 2.1K</span>
+            </div>
+            <div class="timing">
+              <div class="time-block">
+                <div class="time">07:30</div>
+                <div class="label">Bengaluru</div>
+              </div>
+              <div class="duration-line">9h 00m<br/><i class="bi bi-bus-front"></i></div>
+              <div class="time-block text-end">
+                <div class="time">16:30</div>
+                <div class="label">Hyderabad</div>
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹ 1,299</div>
+              <div class="seats-left">3 seats left</div>
+            </div>
+            <a href="seat-selection.html" class="btn btn-primary">View Seats</a>
+          </div>
+        </article>
+
+        <article class="bus-card">
+          <div class="bus-grid">
+            <div>
+              <div class="bus-operator">IntrCity SmartBus</div>
+              <div class="bus-type">A/C Sleeper Lounge</div>
+              <span class="rating-pill"><i class="bi bi-star-fill"></i> 4.8 · 4.5K</span>
+            </div>
+            <div class="timing">
+              <div class="time-block">
+                <div class="time">22:15</div>
+                <div class="label">Bengaluru</div>
+              </div>
+              <div class="duration-line">8h 50m<br/><i class="bi bi-bus-front"></i></div>
+              <div class="time-block text-end">
+                <div class="time">07:05</div>
+                <div class="label">Hyderabad</div>
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹ 1,099</div>
+              <div class="seats-left">8 seats left</div>
+            </div>
+            <a href="seat-selection.html" class="btn btn-primary">View Seats</a>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
